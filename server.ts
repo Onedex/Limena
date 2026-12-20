@@ -57,6 +57,11 @@ import {
   customerPortalRouter,
 } from './src/server/routes/customerPortal.ts';
 import {
+  ecommerceAdminRouter,
+  ecommerceRouter,
+} from './src/server/routes/ecommerce.ts';
+import { reportsRouter } from './src/server/routes/reports.ts';
+import {
   recordPaymentSubmittedLog,
   recordPaymentVerifiedLog,
 } from './src/server/services/karya.service.ts';
@@ -1742,9 +1747,12 @@ app.get('/api/reports/sales-royalties', requireAuth, async (req: AuthRequest, re
 app.use('/api/author-portal', authorPortalRouter);
 app.use('/api/customer', customerPortalRouter);
 app.use('/api/karya', karyaPublicRouter);
+app.use('/api/ecommerce', ecommerceRouter);
+app.use('/api/admin/ecommerce', ecommerceAdminRouter);
 app.use('/api/admin/customer-projects', customerAdminRouter);
 app.use('/api/admin/karya', karyaAdminRouter);
 app.use('/api/admin/editorial', editorialRouter);
+app.use('/api/admin/reports', reportsRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/v1', corsAllowlistMiddleware, v1ApiLimiter, v1Router);
 

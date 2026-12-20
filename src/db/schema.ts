@@ -1392,6 +1392,45 @@ export const notifications = pgTable(
   (t) => [index('notifications_user_idx').on(t.userId)],
 );
 
+export const vouchers = pgTable(
+  'vouchers',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    code: text('code').notNull().unique(),
+    discountType: text('discount_type').notNull().default('PERCENTAGE'), // PERCENTAGE | FIXED
+    discountValue: integer('discount_value').notNull(),
+    minOrderAmountIdr: integer('min_order_amount_idr').notNull().default(0),
+    maxDiscountAmountIdr: integer('max_discount_amount_idr'),
+    quota: integer('quota').notNull().default(100),
+    usedCount: integer('used_count').notNull().default(0),
+    isActive: boolean('is_active').notNull().default(true),
+    expiresAt: text('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex('vouchers_code_uidx').on(t.code)],
+);
+
+export const ebookDownloads = pgTable(
+  'ebook_downloads',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    userId: integer('user_id')
+      .references(() => users.id, { onDelete: 'cascade' })
+      .notNull(),
+    bookId: integer('book_id')
+      .references(() => books.id, { onDelete: 'cascade' })
+      .notNull(),
+    orderId: integer('order_id').references(() => orders.id),
+    tokenHash: text('token_hash').notNull().unique(),
+    expiresAt: timestamp('expires_at').notNull(),
+    downloadCount: integer('download_count').notNull().default(0),
+    ipAddress: text('ip_address'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+  },
+  (t) => [index('ebook_downloads_user_idx').on(t.userId)],
+);
+
 export const auditLogs = pgTable(
   'audit_logs',
   {
